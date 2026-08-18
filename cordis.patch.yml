@@ -1,0 +1,11 @@
+# Add the editor used by the measured RL-shaped bootstrap surface, then mount
+# the anchor controller. The controller hides this extra tool outside bootstrap,
+# so promoted/non-target sessions keep their original visible catalog.
+- insert:
+    - id: v4-anchor-str-replace-editor
+      name: '@deepseek-ai/dsh-tool-str-replace-editor'
+      config:
+        maxOutputChars: 16000
+
+    - id: v4-anchor
+      name: 'dsh-v4-anchor'

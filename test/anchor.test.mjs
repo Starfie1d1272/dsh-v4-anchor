@@ -2,9 +2,23 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { RL_PROMPT, PROMOTION_CUE, apply } from '../lib/index.js'
 
-function harness({ model = 'deepseek-v4-flash', preset = 'standard' } = {}) {
+function harness({
+  model = 'deepseek-v4-flash',
+  preset = 'standard',
+  presetOwnsEditor = false,
+} = {}) {
   const handlers = new Map()
+  const globalEditor = { name: 'str_replace_editor', owner: 'bundle-global' }
+  const presetEditor = { name: 'str_replace_editor', owner: 'preset' }
+
   const ctx = {
+    tools: {
+      get(name, scope) {
+        if (name !== 'str_replace_editor') return undefined
+        if (scope !== undefined && presetOwnsEditor) return presetEditor
+        return globalEditor
+      },
+    },
     on(event, handler) {
       handlers.set(event, handler)
       return () => handlers.delete(event)
@@ -38,7 +52,10 @@ function harness({ model = 'deepseek-v4-flash', preset = 'standard' } = {}) {
   }
 
   async function preStep(messages) {
-    return handlers.get('agent/pre-step')({ agent }, async () => ({ kind: 'enter', messages: structuredClone(messages) }))
+    return handlers.get('agent/pre-step')(
+      { agent },
+      async () => ({ kind: 'enter', messages: structuredClone(messages) }),
+    )
   }
 
   return { session, base, assemble, preStep }
@@ -85,12 +102,24 @@ test('promotion restores Standard surface and emits one re-routing cue', async (
   assert.equal(second.messages.length, 0)
 })
 
-test('non-V4 sessions are untouched except the bundle-only editor stays hidden', async () => {
+test('non-V4 Standard hides only the bundle-global editor', async () => {
   const h = harness({ model: 'gpt-5.6-sol' })
   const out = await h.assemble()
   assert.deepEqual(out.sections, h.base.sections)
   assert.deepEqual(out.contexts, h.base.contexts)
   assert.deepEqual(out.tools.map((t) => t.name), ['bash', 'read', 'write', 'edit', 'skill'])
+})
+
+test('a preset-owned str_replace_editor is preserved on non-target presets', async () => {
+  const h = harness({
+    model: 'gpt-5.6-sol',
+    preset: 'minimal',
+    presetOwnsEditor: true,
+  })
+  const out = await h.assemble()
+  assert.deepEqual(out.sections, h.base.sections)
+  assert.deepEqual(out.contexts, h.base.contexts)
+  assert.deepEqual(out.tools.map((t) => t.name), h.base.tools.map((t) => t.name))
 })
 
 test('non-DeepSeek models containing v4 are not anchored', async () => {

@@ -1,7 +1,7 @@
 {
   "name": "dsh-v4-anchor",
   "version": "0.1.0",
-  "description": "A minimal RL-shaped first-turn anchor for DeepSeek V4 on DeepSeek Harness Standard, with Skill/catalog restoration after promotion.",
+  "description": "面向 DeepSeek Harness Standard 的 DeepSeek V4 首轮 RL 锚定插件，promotion 后恢复完整能力与 Skill。",
   "type": "module",
   "license": "MIT",
   "author": "Starfie1d1272",
@@ -36,6 +36,7 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
+    "README.en.md",
     "THIRD_PARTY_NOTICES.md",
     "LICENSE"
   ],

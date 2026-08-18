@@ -119,7 +119,7 @@ skill-catalog
 
 - request #1 保持 `bash + str_replace_editor`；
 - promotion 后 request #2 恢复完整目录；
-- `skill` loader 与 Skill Catalog 同时回来；
+- `skill` loader 与 Skill Catalog 同时回来［
 - 模型实际加载了 `gh-address-comments`、`gh-publish`、`github` 等 Skill。
 
 ### promotion reminder：实验性
@@ -232,9 +232,11 @@ str_replace_editor
 | 官方 `standard` preset | 支持 |
 | DeepSeek V4 Flash | 目标模型 |
 | DeepSeek V4 Pro | 目标模型 |
-| 非 V4 模型 | no-op |
+| 非 V4 模型 | no-op（前提：在首请求前已完成模型选择） |
 | 其他 preset | no-op |
 | subagent | no-op |
+
+> **v0.1.0 边界：** 请在首请求前完成模型选择。DSH rc.7 没有向普通插件公开 Web 的 session-local picker 状态，因此本版本不承诺在 bootstrap 尚未 promotion 时动态切换模型仍能严格保持同样的过滤/no-op 语义。
 
 本插件直接复用 DSH 安装中自带的：
 
@@ -260,7 +262,7 @@ npm run check
 - Skill Catalog / AGENTS bootstrap filtering；
 - promotion 后恢复；
 - promotion cue 只出现一次；
-- 非 DeepSeek V4 no-op；
+- 非 DeepSeek V4 no-op［
 - subagent no-op。
 
 还可以检查打包内容：
@@ -292,7 +294,7 @@ npm run pack:check
 - DeepSeek Harness 官方 `minimal` preset
 - `yjh051108/dsh-router-standard` PR #29
 
-`dsh-router-standard` 仍然适合继续探索：
+`dsh-router-standard` 仍然尝适合继续探索：
 
 - task routing
 - persona

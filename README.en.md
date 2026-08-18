@@ -57,7 +57,9 @@ This plugin intentionally does not include:
 - hot reload infrastructure
 - custom presets
 
-Non-V4 models, other presets, and subagent sessions are left untouched.
+Non-V4 models, other presets, and subagent sessions are left untouched when the model is selected before the first request.
+
+> **v0.1.0 boundary:** select the model before the first request. DSH rc.7 does not expose the Web session-local picker ref to ordinary plugins, so this release does not guarantee identical filtering/no-op semantics for model switches made while bootstrap is still awaiting promotion.
 
 ## Install
 

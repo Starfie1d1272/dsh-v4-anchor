@@ -172,10 +172,16 @@ Capability promotion has occurred...
 
 ## 安装
 
-目前建议直接从 GitHub 安装：
+推荐直接从 npm 安装：
 
 ```bash
-dsh plugin --profile web add github:Starfie1d1272/dsh-v4-anchor
+dsh plugin --profile web add dsh-v4-anchor
+```
+
+也可以安装固定的 GitHub release：
+
+```bash
+dsh plugin --profile web add github:Starfie1d1272/dsh-v4-anchor#v0.1.0
 ```
 
 然后重启：

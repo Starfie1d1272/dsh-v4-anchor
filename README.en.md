@@ -63,8 +63,17 @@ Non-V4 models, other presets, and subagent sessions are left untouched when the 
 
 ## Install
 
+Recommended:
+
 ```bash
-dsh plugin --profile web add github:Starfie1d1272/dsh-v4-anchor
+dsh plugin --profile web add dsh-v4-anchor
+dsh web
+```
+
+Or install the pinned GitHub release:
+
+```bash
+dsh plugin --profile web add github:Starfie1d1272/dsh-v4-anchor#v0.1.0
 dsh web
 ```
 
